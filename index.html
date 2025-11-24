@@ -166,6 +166,11 @@
                                         <input type="text" class="form-control" id="arch_32_extract_dir"
                                             placeholder="解压目录">
                                     </div>
+                                    <div class="mb-3">
+                                        <label for="arch_32_extract_to" class="form-label">Extract To</label>
+                                        <input type="text" class="form-control" id="arch_32_extract_to"
+                                            placeholder="解压到">
+                                    </div>
                                 </div>
                                 <div class="col-md-4">
                                     <h6 class="text-secondary">ARM64架构</h6>
@@ -186,6 +191,11 @@
                                         <label for="arch_arm64_extract_dir" class="form-label">Extract Dir</label>
                                         <input type="text" class="form-control" id="arch_arm64_extract_dir"
                                             placeholder="解压目录">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="arch_arm64_extract_to" class="form-label">Extract To</label>
+                                        <input type="text" class="form-control" id="arch_arm64_extract_to"
+                                            placeholder="解压到">
                                     </div>
                                 </div>
                             </div>
@@ -420,7 +430,7 @@
             <div class="col-md-6 d-flex flex-column">
                 <div class="p-4">
                     <h2 class="mb-4">JSON 预览</h2>
-                    <pre id="json-preview" class="bg-light p-3 rounded">{
+                    <pre id="json-preview" class="rounded">{
     "version": "",
     "description": "",
     "homepage": "",
