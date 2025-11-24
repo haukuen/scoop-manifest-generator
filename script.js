@@ -114,6 +114,32 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     /**
+     * 处理架构信息
+     * @param {string} prefix - ID前缀 (e.g., 'arch_64')
+     * @param {Object} targetObj - 目标对象
+     * @param {string} key - 架构键名 (e.g., '64bit')
+     */
+    const processArchitecture = (prefix, targetObj, key) => {
+        const urlElem = document.getElementById(`${prefix}_url`);
+        const hashElem = document.getElementById(`${prefix}_hash`);
+        const extractDirElem = document.getElementById(`${prefix}_extract_dir`);
+        const extractToElem = document.getElementById(`${prefix}_extract_to`);
+
+        const url = urlElem ? urlElem.value.trim() : '';
+        const hash = hashElem ? hashElem.value.trim() : '';
+        const extractDir = extractDirElem ? extractDirElem.value.trim() : '';
+        const extractTo = extractToElem ? extractToElem.value.trim() : '';
+
+        if (url || hash || extractDir || extractTo) {
+            targetObj[key] = {};
+            if (url) targetObj[key].url = url;
+            if (hash) targetObj[key].hash = hash;
+            if (extractDir) targetObj[key].extract_dir = extractDir;
+            if (extractTo) targetObj[key].extract_to = extractTo;
+        }
+    };
+
+    /**
      * 更新JSON预览
      */
     const updateJson = () => {
@@ -159,49 +185,13 @@ document.addEventListener('DOMContentLoaded', () => {
             const architecture = {};
 
             // 64位架构
-            const arch64Url = document.getElementById('arch_64_url').value.trim();
-            const arch64Hash = document.getElementById('arch_64_hash').value.trim();
-            const arch64ExtractDir = document.getElementById('arch_64_extract_dir').value.trim();
-
-            if (arch64Url || arch64Hash || arch64ExtractDir) {
-                architecture['64bit'] = {};
-                if (arch64Url) architecture['64bit'].url = arch64Url;
-                if (arch64Hash) architecture['64bit'].hash = arch64Hash;
-                if (arch64ExtractDir) architecture['64bit'].extract_dir = arch64ExtractDir;
-
-                const arch64ExtractTo = document.getElementById('arch_64_extract_to').value.trim();
-                if (arch64ExtractTo) architecture['64bit'].extract_to = arch64ExtractTo;
-            }
+            processArchitecture('arch_64', architecture, '64bit');
 
             // 32位架构
-            const arch32Url = document.getElementById('arch_32_url').value.trim();
-            const arch32Hash = document.getElementById('arch_32_hash').value.trim();
-            const arch32ExtractDir = document.getElementById('arch_32_extract_dir').value.trim();
-
-            if (arch32Url || arch32Hash || arch32ExtractDir) {
-                architecture['32bit'] = {};
-                if (arch32Url) architecture['32bit'].url = arch32Url;
-                if (arch32Hash) architecture['32bit'].hash = arch32Hash;
-                if (arch32ExtractDir) architecture['32bit'].extract_dir = arch32ExtractDir;
-
-                const arch32ExtractTo = document.getElementById('arch_32_extract_to').value.trim();
-                if (arch32ExtractTo) architecture['32bit'].extract_to = arch32ExtractTo;
-            }
+            processArchitecture('arch_32', architecture, '32bit');
 
             // ARM64架构
-            const archArm64Url = document.getElementById('arch_arm64_url').value.trim();
-            const archArm64Hash = document.getElementById('arch_arm64_hash').value.trim();
-            const archArm64ExtractDir = document.getElementById('arch_arm64_extract_dir').value.trim();
-
-            if (archArm64Url || archArm64Hash || archArm64ExtractDir) {
-                architecture['arm64'] = {};
-                if (archArm64Url) architecture['arm64'].url = archArm64Url;
-                if (archArm64Hash) architecture['arm64'].hash = archArm64Hash;
-                if (archArm64ExtractDir) architecture['arm64'].extract_dir = archArm64ExtractDir;
-
-                const archArm64ExtractTo = document.getElementById('arch_arm64_extract_to').value.trim();
-                if (archArm64ExtractTo) architecture['arm64'].extract_to = archArm64ExtractTo;
-            }
+            processArchitecture('arch_arm64', architecture, 'arm64');
 
             if (Object.keys(architecture).length > 0) {
                 manifest.architecture = architecture;
@@ -506,26 +496,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('license_advanced').addEventListener('change', updateJson);
     document.getElementById('checkver_simple_mode').addEventListener('change', updateJson);
 
-    const toggleElements = ['enable_shortcuts_persist', 'enable_dependencies', 'enable_environment', 'enable_installer', 'enable_uninstaller', 'enable_misc'];
-    toggleElements.forEach(id => {
-        const element = document.getElementById(id);
-        if (element) {
-            element.addEventListener('change', updateJson);
-        }
-    });
-
-    document.getElementById('checkver_url').addEventListener('input', updateJson);
-    document.getElementById('checkver_regex').addEventListener('input', updateJson);
-
-    ['arch_64_url', 'arch_64_hash', 'arch_64_extract_dir', 'arch_64_extract_to',
-        'arch_32_url', 'arch_32_hash', 'arch_32_extract_dir', 'arch_32_extract_to',
-        'arch_arm64_url', 'arch_arm64_hash', 'arch_arm64_extract_dir', 'arch_arm64_extract_to',
-        'autoupdate_url', 'autoupdate_64bit_url', 'autoupdate_32bit_url', 'autoupdate_arm64_url', 'license_identifier', 'license_url', 'bin', 'extract_to'].forEach(id => {
-            const element = document.getElementById(id);
-            if (element) {
-                element.addEventListener('input', updateJson);
-            }
-        });
+    // Individual event listeners removed as they are handled by form 'input' event
 
     copyButton.addEventListener('click', () => {
         navigator.clipboard.writeText(jsonPreview.textContent)

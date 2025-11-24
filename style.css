@@ -1,151 +1,152 @@
 :root {
-    --primary-color: #007bff;
-    --secondary-color: #6c757d;
-    --background-color: #f8f9fa;
-    --card-bg: #ffffff;
-    --text-color: #333333;
-    --border-color: #e9ecef;
-    --success-color: #28a745;
+  --primary-color: #007bff;
+  --secondary-color: #6c757d;
+  --background-color: #f8f9fa;
+  --card-bg: #ffffff;
+  --text-color: #333333;
+  --border-color: #e9ecef;
+  --success-color: #28a745;
 }
 
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background-color: var(--background-color);
-    color: var(--text-color);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--background-color);
+  color: var(--text-color);
 }
 
 .container-fluid {
-    padding: 0;
+  padding: 0;
 }
 
 .vh-100 {
-    height: 100vh;
+  height: 100vh;
 }
 
 .border-end {
-    border-right: 1px solid var(--border-color) !important;
+  border-right: 1px solid var(--border-color) !important;
 }
 
 h2 {
-    font-weight: 600;
-    color: var(--text-color);
+  font-weight: 600;
+  color: var(--text-color);
 }
 
 h6 {
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-size: 0.85rem;
 }
 
 .form-control:focus {
-    border-color: var(--primary-color);
-    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
 }
 
 .btn-primary {
-    background-color: var(--primary-color);
-    border-color: var(--primary-color);
-    font-weight: 500;
-    padding: 10px 20px;
-    transition: all 0.3s ease;
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+  font-weight: 500;
+  padding: 10px 20px;
+  transition: all 0.3s ease;
 }
 
 .btn-primary:hover {
-    background-color: #0056b3;
-    border-color: #0056b3;
-    transform: translateY(-1px);
+  background-color: #0056b3;
+  border-color: #0056b3;
+  transform: translateY(-1px);
 }
 
 #json-preview {
-    background-color: #2d2d2d !important;
-    color: #f8f8f2;
-    border-radius: 8px;
-    padding: 20px !important;
-    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
-    font-size: 14px;
-    line-height: 1.5;
-    height: calc(100vh - 200px);
-    overflow: auto;
-    border: 1px solid #444;
+  background-color: #2d2d2d;
+  color: #f8f8f2;
+  border-radius: 8px;
+  padding: 20px;
+  font-family: "Consolas", "Monaco", "Courier New", monospace;
+  font-size: 14px;
+  line-height: 1.5;
+  height: calc(100vh - 200px);
+  overflow: auto;
+  border: 1px solid #444;
 }
 
 .form-label-with-tooltip {
-    display: flex;
-    align-items: center;
-    gap: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .tooltip-icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 16px;
-    height: 16px;
-    border-radius: 50%;
-    background-color: #6c757d;
-    color: white;
-    font-size: 12px;
-    cursor: help;
-    position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: #6c757d;
+  color: white;
+  font-size: 12px;
+  cursor: help;
+  position: relative;
 }
 
 .tooltip-icon:hover::after {
-    content: attr(data-tooltip);
-    position: absolute;
-    bottom: 100%;
-    left: 50%;
-    transform: translateX(-50%);
-    padding: 5px 10px;
-    background-color: #333;
-    color: white;
-    border-radius: 4px;
-    font-size: 12px;
-    white-space: nowrap;
-    z-index: 1000;
-    margin-bottom: 5px;
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 5px 10px;
+  background-color: #333;
+  color: white;
+  border-radius: 4px;
+  font-size: 12px;
+  white-space: nowrap;
+  z-index: 1000;
+  margin-bottom: 5px;
 }
 
 /* Toast Notification */
 .toast-container {
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    z-index: 1050;
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 1050;
 }
 
 .toast {
-    background-color: var(--success-color);
-    color: white;
-    padding: 10px 20px;
-    border-radius: 4px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    opacity: 0;
-    transition: opacity 0.3s ease-in-out;
+  background-color: var(--success-color);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 4px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
 }
 
 .toast.show {
-    opacity: 1;
+  opacity: 1;
 }
 
 /* Smooth transitions for sections */
 div[id$="_section"] {
-    transition: all 0.3s ease-in-out;
+  transition: all 0.3s ease-in-out;
 }
 
 /* Card-like styling for form sections */
-form > div.mb-3, form > div[id$="_section"] {
-    background: var(--card-bg);
-    padding: 15px;
-    border-radius: 8px;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-    margin-bottom: 20px !important;
-    border: 1px solid var(--border-color);
+form > div.mb-3,
+form > div[id$="_section"] {
+  background: var(--card-bg);
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  margin-bottom: 20px !important;
+  border: 1px solid var(--border-color);
 }
 
 form > h6 {
-    margin-top: 30px !important;
-    margin-bottom: 15px !important;
-    padding-left: 5px;
-    border-left: 4px solid var(--primary-color);
+  margin-top: 30px !important;
+  margin-bottom: 15px !important;
+  padding-left: 5px;
+  border-left: 4px solid var(--primary-color);
 }
